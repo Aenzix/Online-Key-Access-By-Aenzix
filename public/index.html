@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>Aenzix Online Key Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">A</span><span>AENZIX<span class="brand-sub">ACCESS CONTROL</span></span></a>
+    <div class="top-right"><span class="live-dot"></span> SYSTEM ONLINE <span class="version">V1.0</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> PRIVATE LICENSE PORTAL</div>
+      <h1>ACCESS, <span>CONTROLLED.</span></h1>
+      <p class="hero-copy">A clean, secure gateway for Aenzix members.<br>Generate a license or activate your access.</p>
+      <div class="hero-line"><span></span><b>01 / KEY MANAGEMENT</b><span></span></div>
+    </section>
+
+    <section class="workspace">
+      <aside class="side-panel">
+        <div class="side-icon">✳</div>
+        <div class="side-title">ONE KEY.<br>ONE DEVICE.</div>
+        <p>Every license is unique and locks to the first browser/device that activates it.</p>
+        <div class="side-stats">
+          <div><b>04</b><small>LICENSE PLANS</small></div>
+          <div><b>01</b><small>DEVICE LIMIT</small></div>
+        </div>
+        <div class="side-foot"><span class="red-square"></span> AES-HASHED KEY STORAGE</div>
+      </aside>
+
+      <section class="main-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="generate">GENERATE KEY</button>
+          <button class="tab" data-tab="activate">ACTIVATE KEY</button>
+        </div>
+
+        <div id="generatePane" class="pane">
+          <div class="section-head"><div><div class="kicker">LICENSE CREATOR</div><h2>Create new access</h2></div><span class="step">01</span></div>
+          <label class="field-label">SELECT LICENSE DURATION</label>
+          <div class="plans">
+            <button class="plan selected" data-duration="1d"><b>01</b><span>DAY PASS</span><i>24 HOURS</i></button>
+            <button class="plan" data-duration="3d"><b>03</b><span>3 DAY PASS</span><i>72 HOURS</i></button>
+            <button class="plan" data-duration="7d"><b>07</b><span>WEEK PASS</span><i>7 DAYS</i></button>
+            <button class="plan" data-duration="30d"><b>30</b><span>MONTH PASS</span><i>30 DAYS</i></button>
+          </div>
+          <div class="admin-box">
+            <div class="admin-title"><span class="red-square"></span> ADMIN AUTHENTICATION</div>
+            <label class="field-label" for="adminToken">ADMIN TOKEN</label>
+            <input id="adminToken" type="password" placeholder="Enter your private admin token" autocomplete="off">
+            <div class="field-label count-label">NUMBER OF KEYS <span>(1–25)</span></div>
+            <input id="keyCount" type="number" min="1" max="25" value="1">
+          </div>
+          <button id="generateBtn" class="primary-btn"><span>GENERATE LICENSE KEY</span><b>↗</b></button>
+          <div id="generatedResult" class="result hidden">
+            <div class="result-head"><span>YOUR NEW LICENSE</span><span class="success-label">● CREATED</span></div>
+            <div id="keyList" class="key-list"></div>
+            <p class="hint">Copy and store these keys safely. They are only shown once.</p>
+          </div>
+        </div>
+
+        <div id="activatePane" class="pane hidden">
+          <div class="section-head"><div><div class="kicker">MEMBER ACCESS</div><h2>Activate your license</h2></div><span class="step">02</span></div>
+          <p class="activate-copy">Paste your Aenzix key below. On successful activation, this key becomes linked to this browser/device.</p>
+          <label class="field-label" for="licenseKey">LICENSE KEY</label>
+          <input id="licenseKey" class="license-input" placeholder="AENZ-XXXXXX-XXXXXX-XXXXXX" autocomplete="off">
+          <button id="activateBtn" class="primary-btn"><span>VERIFY & ACTIVATE</span><b>↗</b></button>
+          <div id="activationResult" class="activation-result hidden"></div>
+        </div>
+
+        <div class="panel-bottom"><span>AE / SECURE ACCESS</span><span>POWERED BY AENZIX</span></div>
+      </section>
+    </section>
+    <footer><span>© 2026 AENZIX ONLINE KEY ACCESS</span><span>BUILT FOR CONTROL. DESIGNED FOR SPEED.</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
